@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>訪問ミーティング資料｜「何かあったら」を「何が起きたら」に</title>
+<style>
+:root{
+  --navy:#1f3a5f; --navy2:#2c4f7c; --orange:#f08a24; --orange-d:#d96f0a;
+  --cream:#fffaf0; --sand:#f6ecd9; --teal:#2a9d8f; --ink:#26303c; --mute:#6b7785;
+  --line:#e3d8c4; --white:#fff; --yellow:#fff3c4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  font-size:18px;line-height:1.75}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.35;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ナビ */
+.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.nav .wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.nav b{font-size:15px;margin-right:10px;letter-spacing:.04em}
+.nav a{color:#fff;text-decoration:none;font-size:14px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
+.nav a:hover{background:var(--orange)}
+.nav .sp{flex:1}
+.nav button{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+.nav button:hover{background:rgba(255,255,255,.18)}
+
+/* 表紙 */
+.hero{background:linear-gradient(180deg,var(--sand),var(--cream));padding:44px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.kicker{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:15px;padding:3px 16px;border-radius:99px;letter-spacing:.06em}
+.hero h1{font-size:44px;color:var(--navy);margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--orange-d)}
+.hero p{margin:6px 0}
+.hero .meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 14px;font-size:15px;font-weight:700;color:var(--navy)}
+.hero img{border-radius:22px;box-shadow:0 10px 30px rgba(31,58,95,.18);background:#fff}
+
+/* セクション */
+section.step{padding:46px 0 24px}
+section.step:nth-of-type(even){background:var(--white)}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.badge{flex:none;width:58px;height:58px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:28px;display:grid;place-items:center;box-shadow:0 4px 0 var(--orange-d)}
+.badge.n{background:var(--navy);box-shadow:0 4px 0 #14263f}
+.sh h2{font-size:32px;color:var(--navy)}
+.lead{font-size:20px;margin:6px 0 20px;color:#3a4756}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.two.top{align-items:start}
+.pic{border-radius:20px;background:#fff;border:2px solid var(--line);box-shadow:0 6px 18px rgba(31,58,95,.1)}
+
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 22px}
+.card.y{background:var(--yellow);border-color:#f1d77a}
+.card.n{background:#eaf1fa;border-color:#c5d6ec}
+.card h3{font-size:21px;color:var(--navy);margin-bottom:6px}
+.say{display:flex;gap:12px;align-items:flex-start;background:#eaf6f4;border:2px solid #bfe3dd;border-radius:16px;padding:12px 18px;margin:14px 0}
+.say i{flex:none;font-style:normal;background:var(--teal);color:#fff;border-radius:99px;font-size:13px;font-weight:700;padding:2px 12px;margin-top:3px}
+.say p{margin:0}
+ul.tick{list-style:none;margin:6px 0;padding:0}
+ul.tick li{padding-left:30px;position:relative;margin:6px 0}
+ul.tick li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px;display:grid;place-items:center;line-height:1}
+
+/* 書き込み欄 */
+.hint{font-size:14px;color:var(--mute)}
+.ed{min-height:2.2em;border:2px dashed #cdbf9f;border-radius:10px;background:#fffdf6;padding:6px 12px;outline:none}
+.ed:focus{border:2px solid var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(240,138,36,.18)}
+.ed:empty::before{content:attr(data-ph);color:#b3a98f}
+.fill{display:grid;gap:12px}
+.fill .row{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.fill .row b{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:20px}
+label.f{display:block;font-weight:700;color:var(--navy);margin:10px 0 4px}
+
+/* 表 */
+.tw{overflow-x:auto;border-radius:14px;border:2px solid var(--line);background:#fff}
+table.t{border-collapse:collapse;width:100%;min-width:900px;font-size:16px}
+table.t th{background:var(--navy);color:#fff;padding:9px 8px;font-size:14px;text-align:left;position:sticky;top:0}
+table.t td{border-top:1px solid var(--line);border-left:1px solid var(--line);padding:5px 8px;vertical-align:top;min-width:70px;outline:none}
+table.t td:first-child{border-left:0;min-width:170px}
+table.t td:focus{background:#fff6e2;box-shadow:inset 0 0 0 2px var(--orange)}
+table.t tbody tr:nth-child(even){background:#fcf8ee}
+table.ex th{background:var(--teal)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:9px 18px;cursor:pointer;background:var(--orange);color:#fff;box-shadow:0 3px 0 var(--orange-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--orange-d)}
+.btn.s{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{font:inherit;font-weight:700;font-size:16px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:6px 20px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.pane{display:none}.pane.on{display:block}
+
+/* チェック */
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.checks label{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:16px;line-height:1.4}
+.checks input{width:26px;height:26px;accent-color:var(--orange);flex:none}
+.checks label:has(input:checked){background:#fff1d9;border-color:var(--orange)}
+
+/* 仕事の一覧（チェック） */
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:10px 0 14px}
+.grp{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.grp h4{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.grp h4 small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+.grp label{display:flex;gap:10px;align-items:center;padding:5px 8px;border-radius:10px;cursor:pointer;font-size:16px;line-height:1.4}
+.grp label:hover{background:#fff6e2}
+.grp input{width:22px;height:22px;accent-color:var(--orange);flex:none}
+.grp label:has(input:checked){background:#fff1d9;font-weight:700}
+.grp.hot{border-color:var(--teal)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 12px;margin-left:12px;vertical-align:middle;letter-spacing:.04em}
+.tag.pre{background:#d6efe9;color:#14594f}
+.tag.mtg{background:#dbe8f7;color:var(--navy)}
+.idf{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-top:10px}
+.idf .ed{background:#fff}
+h3.sub{margin:16px 0 4px;color:var(--navy);font-size:22px}
+
+/* 逆算計算 */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.calc .result{grid-column:1/-1}
+.calc input[type=date],.calc input[type=number]{font:inherit;font-size:20px;width:100%;padding:8px 12px;border:2px solid #cdbf9f;border-radius:10px;background:#fffdf6}
+.calc input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(240,138,36,.18)}
+.result{background:var(--navy);color:#fff;border-radius:14px;padding:10px 18px;font-size:22px;font-weight:800;text-align:center;min-height:56px;display:grid;place-items:center}
+.result small{display:block;font-size:13px;font-weight:400;opacity:.85}
+
+/* 時間配分バー */
+.bar{display:flex;border-radius:14px;overflow:hidden;border:2px solid var(--navy);margin:8px 0}
+.bar div{padding:12px 14px;font-weight:700;text-align:center;font-size:16px}
+.bar .a{flex:6;background:#dbe8f7;color:var(--navy)}
+.bar .b{flex:3;background:#ffe2b8;color:#7a3f00}
+.bar .c{flex:1;background:#d6efe9;color:#14594f}
+
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sum .card{border-color:var(--navy)}
+.sum .ed{margin-top:4px}
+
+footer{background:var(--navy);color:#dfe8f4;padding:26px 0;margin-top:30px;font-size:15px}
+footer b{color:#fff}
+
+/* 画面が狭いとき */
+@media (max-width:900px){
+  .idf{grid-template-columns:1fr}
+  body{font-size:17px}
+  .hero .wrap,.two,.sum,.checks{grid-template-columns:1fr}
+  .hero h1{font-size:32px}
+  .sh h2{font-size:25px}
+  .calc{grid-template-columns:1fr}
+  .chk{grid-template-columns:1fr}
+  .nav b{display:none}
+  .wrap{padding:0 16px}
+}
+
+/* 印刷 */
+@page{size:A4;margin:10mm}
+@media print{
+  html{scroll-padding-top:0}
+  body{background:#fff;font-size:11.5px;line-height:1.5}
+  .nav,.btns,.tabs,.noprint,.examples,.pic.deco{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 6px;background:none}
+  .hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+  .hero h1{font-size:24px;margin:6px 0}
+  .hero img{max-height:52mm;width:100%;object-fit:contain;box-shadow:none;border-radius:10px}
+  .kicker{font-size:11px}
+  .tag{font-size:10px;padding:0 8px}
+  .idf{grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-top:4px}
+  .hero .meta{margin-top:6px}
+  .chip{font-size:11px;padding:2px 8px}
+  section.step{padding:9px 0 2px;background:#fff!important;break-inside:auto}
+  .sh{break-after:avoid;margin-bottom:2px;gap:8px}
+  .badge{width:28px;height:28px;font-size:15px;box-shadow:none}
+  .sh h2{font-size:17px}
+  .lead{font-size:12px;margin:2px 0 6px}
+  h3.sub{font-size:14px;margin:8px 0 3px;break-after:avoid}
+  .two{display:block}
+  .two>*{margin-bottom:6px}
+  .card,.say,.grp,.row{break-inside:avoid}
+  .card,.say{padding:6px 10px;border-width:1px;margin-top:0!important}
+  .card h3{font-size:13px;margin-bottom:2px}
+  ul.tick li{margin:2px 0}
+  .fill .row b{width:26px;height:26px;font-size:13px}
+  .fill{gap:6px}
+  .ed{border:1px solid #999;background:#fff;min-height:1.8em;padding:3px 8px}
+  .ed:empty::before{color:transparent}
+  label.f{margin:6px 0 2px}
+  .tw{overflow:visible;border-width:1px}
+  table.t{min-width:0;font-size:10px}
+  table.t th{position:static;padding:4px}
+  table.t td{padding:3px 5px;min-width:0;height:1.6em}
+  table.t td:first-child{min-width:0}
+  tr{break-inside:avoid}
+  thead{display:table-header-group}
+  .chk{grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 6px}
+  .grp{padding:5px 8px;border-width:1px}
+  .grp h4{font-size:12px}
+  .grp label{font-size:10.5px;padding:1px 2px;gap:5px}
+  .grp input{width:12px;height:12px}
+  .chk:not(.showall) .grp:not(:has(input:checked)){display:none}
+  .chk:not(.showall) .grp label:not(:has(input:checked)){display:none}
+  .checks{grid-template-columns:repeat(2,1fr);gap:4px}
+  .checks label{padding:3px 8px;font-size:11px;border-width:1px}
+  .bar div{padding:4px 8px;font-size:11px}
+  .sum{grid-template-columns:repeat(3,1fr);gap:6px}
+  .sum .card{border-width:1px}
+  .sum .ed{min-height:2.6em}
+  footer{margin-top:8px;padding:8px 0;font-size:10.5px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <b>訪問MTG</b>
+    <a href="#s0">今日の進め方</a>
+    <a href="#s1">1 困りごと</a>
+    <a href="#s2">2 毎月の業務</a>
+    <a href="#s3">3 入口を選ぶ</a>
+    <a href="#s4">4 訪問日を決める</a>
+    <a href="#s5">5 訪問の形</a>
+    <a href="#s6">今日の決定</a>
+    <span class="sp"></span>
+    <button type="button" id="print">印刷・PDF</button>
+    <button type="button" id="reset">書き込みを消す</button>
+  </div>
+</nav>
+
+<header class="hero" id="s0">
+  <div class="wrap">
+    <div>
+      <span class="kicker">訪問ミーティング</span>
+      <h1>「何かあったら」を<br><em>「何が起きたら」</em>に。</h1>
+      <p>いま一番助けになる「毎月の定番」を、一緒に見つけるための資料です。<br>まず、ステップ1〜3を、分かる範囲でご記入ください。うまく書けなくても大丈夫です。</p>
+      <div class="meta">
+        <span class="chip">事前のご記入：10〜15分</span>
+        <span class="chip">ミーティング：60〜90分</span>
+        <span class="chip">士業事務所・工事会社の事務まわり</span>
+      </div>
+      <div class="card y" style="margin-top:18px">
+        <h3>この資料の使い方</h3>
+        <ul class="tick">
+          <li><b>事前に</b>：ステップ1〜3を、印をつけながらご記入ください</li>
+          <li><b>印刷またはPDF保存</b>をして、お手元に保管してください（右上「印刷・PDF」）</li>
+          <li><b>ミーティングで</b>：記入した内容を見ながら、ステップ4〜5で訪問日と進め方を決めます</li>
+        </ul>
+      </div>
+      <div class="idf">
+        <div class="ed" contenteditable="true" data-k="id1" data-ph="会社・事務所名"></div>
+        <div class="ed" contenteditable="true" data-k="id2" data-ph="ご記入者"></div>
+        <div class="ed" contenteditable="true" data-k="id3" data-ph="ご記入日"></div>
+      </div>
+    </div>
+    <img class="pic" src="img/hero.png" alt="訪問担当者とお客様が、画面を見ながら一緒に打合せをしているイラスト">
+  </div>
+</header>
+
+<!-- 考え方 -->
+<section class="step" id="idea">
+  <div class="wrap">
+    <div class="sh"><span class="badge n">?</span><h2>なぜ「何かあったら」だと進みにくいのか</h2></div>
+    <p class="lead">「何か」がはっきりしていないと、呼ぶきっかけも、訪問の日も決まらないからです。</p>
+    <div class="two">
+      <img class="pic deco" src="img/trigger.png" alt="あいまいな「何かあったら」が、カレンダー・請求書・ヘルメットなど具体的な出来事に変わるイラスト">
+      <div>
+        <div class="card n">
+          <h3>「何かあったら呼んで」の落とし穴</h3>
+          <ul class="tick">
+            <li>何が「何か」なのか、お互いに分からない</li>
+            <li>いつ呼べばいいのか、つい後回しになる</li>
+            <li>頼める内容も、相手に伝わりにくい</li>
+          </ul>
+        </div>
+        <div class="card y" style="margin-top:14px">
+          <h3>こう言い換えます</h3>
+          <p style="margin:0">毎月の締め日の前に、<b>◯◯が起きたら</b>呼ぶ。<br>起きることが決まれば、<b>訪問の日も自然に決まります。</b></p>
+        </div>
+      </div>
+    </div>
+    <div class="say"><i>ご記入のポイント</i><p>個人名や細かい金額は書かなくて大丈夫です。「経理の月次」「現場の請求」など、仕事の名前だけで進められます。</p></div>
+  </div>
+</section>
+
+<!-- STEP1 -->
+<section class="step" id="s1">
+  <div class="wrap">
+    <div class="sh"><span class="badge">1</span><h2>最近、手が止まったこと<span class="tag pre">事前にご記入</span></h2></div>
+    <p class="lead">ここ1〜2か月で、「手が止まった」「後回しになった」「誰かに頼みたかった」ものに、印をつけてください。<br>一覧にないことは、その下に自由にお書きください。</p>
+    <div class="chk" id="chk1"></div>
+    <h3 class="sub">一覧にないこと・具体的に困ったこと（自由記入）</h3>
+    <div class="two top">
+      <div class="fill">
+        <div class="row"><b>1</b><div class="ed" contenteditable="true" data-k="s1a" data-ph="例：月末に、請求書の確認が間に合わなかった"></div></div>
+        <div class="row"><b>2</b><div class="ed" contenteditable="true" data-k="s1b" data-ph="例：領収書がたまって、記帳が後回しになった"></div></div>
+        <div class="row"><b>3</b><div class="ed" contenteditable="true" data-k="s1c" data-ph="例：期限ぎりぎりまで、書類がそろわなかった"></div></div>
+        <p class="hint">※ 印だけでも大丈夫です。ミーティングで一緒に詳しく伺います。</p>
+      </div>
+      <div>
+        <div class="card">
+          <h3>こんな聞き方もあります</h3>
+          <ul class="tick">
+            <li>「あとで誰かに頼もう」と思ったのは、どんなときですか</li>
+            <li>月末や月初に、いつも慌てることはありますか</li>
+            <li>人が休むと、止まってしまう仕事はありますか</li>
+          </ul>
+        </div>
+        <div class="card y" style="margin-top:14px">
+          <h3>次につなげるコツ</h3>
+          <p style="margin:0">印をつけたもののうち、<b>「毎月」起きるもの</b>を、次のステップで選びます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP2 -->
+<section class="step" id="s2">
+  <div class="wrap">
+    <div class="sh"><span class="badge">2</span><h2>毎月、必ずやっていること<span class="tag pre">事前にご記入</span></h2></div>
+    <p class="lead">「毎月ある」「いつまでに」という視点で、あてはまる仕事に印をつけてください。印をつけると、下の表に行が増えます。</p>
+
+    <div class="two top" style="margin-bottom:18px">
+      <div class="card n">
+        <h3>書き出すときの3つの質問</h3>
+        <ul class="tick">
+          <li><b>いつまで</b>に終わらせる必要がありますか</li>
+          <li>その日は<b>誰が決めて</b>いますか（取引先、法律、給与日など）</li>
+          <li>締めの前後で、<b>いちばん詰まる</b>のはどこですか</li>
+        </ul>
+      </div>
+      <div class="say" style="margin:0;height:100%"><i>ポイント</i><p>時間（分）は、分かる範囲で。「だいたい」はOKですが、あとで測り直す前提の仮の数字として扱います。<br>下の例は、業種ごとの「よくある毎月の業務」です。近いものを選んで、そのまま表に入れられます。</p></div>
+    </div>
+
+    <h3 class="sub">毎月ある仕事に印をつけてください</h3>
+    <div class="chk" id="chk2"></div>
+
+    <div class="examples">
+    <h3 class="sub">一覧にない場合の例（業種別）</h3>
+    <div class="tabs noprint">
+      <button type="button" class="on" data-pane="p-law">士業事務所の例</button>
+      <button type="button" data-pane="p-con">工事会社の例</button>
+    </div>
+    <div class="pane on" id="p-law">
+      <div class="two top" style="grid-template-columns:260px 1fr">
+        <img class="pic" src="img/lawoffice.png" alt="士業事務所の事務室のイラスト">
+        <div class="tw"><table class="t ex"><thead><tr><th>業務</th><th>頻度</th><th>締め日</th><th>締めを決めるもの</th></tr></thead><tbody id="ex-law">
+          <tr><td>顧問先からの資料の回収</td><td>毎月</td><td>毎月5日ごろ</td><td>月次処理の予定</td></tr>
+          <tr><td>月次報告書の作成と送付</td><td>毎月</td><td>毎月15日ごろ</td><td>顧問先との約束</td></tr>
+          <tr><td>申告・届出の期限の確認</td><td>毎月</td><td>各期限の◯日前</td><td>法令の期限</td></tr>
+          <tr><td>勤怠の集計と給与の確認</td><td>毎月</td><td>給与日の◯日前</td><td>給与の支払日</td></tr>
+          <tr><td>請求書の発行と入金の確認</td><td>毎月</td><td>月末</td><td>自事務所の締め</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+    <div class="pane" id="p-con">
+      <div class="two top" style="grid-template-columns:260px 1fr">
+        <img class="pic" src="img/construction.png" alt="工事会社の事務所のイラスト">
+        <div class="tw"><table class="t ex"><thead><tr><th>業務</th><th>頻度</th><th>締め日</th><th>締めを決めるもの</th></tr></thead><tbody id="ex-con">
+          <tr><td>出来高の確認と請求書の発行</td><td>毎月</td><td>月末締め</td><td>元請の締め日</td></tr>
+          <tr><td>協力会社への支払いの準備</td><td>毎月</td><td>支払日の◯日前</td><td>支払いの約束</td></tr>
+          <tr><td>職人さんの出勤の集計</td><td>毎月</td><td>給与日の◯日前</td><td>給与の支払日</td></tr>
+          <tr><td>現場の写真・安全書類の整理</td><td>毎月</td><td>現場ごと</td><td>元請の提出期限</td></tr>
+          <tr><td>見積書・発注書の転記と管理</td><td>随時</td><td>発注の◯日前</td><td>現場の着工日</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+    <div class="btns noprint">
+      <button type="button" class="btn s" id="addEx">いま見ている例を、下の表に入れる</button>
+    </div>
+    </div>
+
+    <h3 class="sub">お客様の「毎月の業務」一覧（表は直接書き込めます）</h3>
+    <div class="tw"><table class="t">
+      <thead><tr><th>業務</th><th>頻度</th><th>締め日</th><th>締めを決めるもの</th><th>所要（分）</th><th>PCで完結</th><th>今の担当</th><th>詰まるところ</th></tr></thead>
+      <tbody id="main" data-k="main">
+        <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      </tbody>
+    </table></div>
+    <div class="btns noprint"><button type="button" class="btn s" id="addRow">行を足す</button></div>
+    <p class="hint">※ 「今使っているソフトに、助けになる機能はないか」も、ここで一緒に確認します。新しく作るより、まず今ある機能を使えないかを見ます。</p>
+  </div>
+</section>
+
+<!-- STEP3 -->
+<section class="step" id="s3">
+  <div class="wrap">
+    <div class="sh"><span class="badge">3</span><h2>最初の「定番」を1つ選ぶ<span class="tag pre">事前にご記入（迷ったら空欄で）</span></h2></div>
+    <p class="lead">全部は一度にやりません。次の条件がそろうものから始めます。</p>
+    <div class="two">
+      <div>
+        <div class="checks">
+          <label><input type="checkbox" data-k="c1">毎月（毎週）必ず起きる</label>
+          <label><input type="checkbox" data-k="c2">締め日がはっきりしている</label>
+          <label><input type="checkbox" data-k="c3">パソコンで進められる</label>
+          <label><input type="checkbox" data-k="c4">かかる時間が測れる</label>
+          <label><input type="checkbox" data-k="c5">止まると困る人がいる</label>
+          <label><input type="checkbox" data-k="c6">今の担当者の負担が大きい</label>
+        </div>
+        <p class="hint">※ 条件にチェックを入れて、いちばん多くそろった業務を候補にします。</p>
+        <label class="f">候補にした業務</label>
+        <div class="ed" contenteditable="true" data-k="s3a" data-ph="例：月末の請求書の発行と確認"></div>
+        <label class="f">そう考えた理由</label>
+        <div class="ed" contenteditable="true" data-k="s3b" data-ph="例：毎月必ず起きて、締めが決まっているから"></div>
+      </div>
+      <img class="pic deco" src="img/select.png" alt="いくつかの仕事カードから、1枚を選ぶイラスト">
+    </div>
+  </div>
+</section>
+
+<!-- STEP4 -->
+<section class="step" id="s4">
+  <div class="wrap">
+    <div class="sh"><span class="badge">4</span><h2>締め日から逆算して、訪問日を決める<span class="tag mtg">ミーティングで</span></h2></div>
+    <p class="lead">締め日の「◯営業日前」を訪問日にします。直しや確認に使える日を残します。</p>
+    <div class="two top">
+      <div>
+        <div class="card noprint">
+          <h3>日付を入れてみてください</h3>
+          <div class="calc">
+            <div><label class="f" for="due">締め日</label><input type="date" id="due"></div>
+            <div><label class="f" for="back">何営業日前に訪問</label><input type="number" id="back" min="0" max="20" value="2"></div>
+            <div class="result" id="vis"><span>日付を入れると表示されます</span></div>
+          </div>
+          <p class="hint" style="margin:8px 0 0">※ 土日だけ除いて数えます。祝日・会社の休みは含まれませんので、最後に画面で確認してください。</p>
+        </div>
+        <label class="f">毎月の訪問日（決まったら書きます）</label>
+        <div class="ed" contenteditable="true" data-k="s4a" data-ph="例：毎月23日（締め日の2営業日前）"></div>
+        <label class="f">「呼ぶ合図」（何が起きたら、予定外でも連絡しますか）</label>
+        <div class="ed" contenteditable="true" data-k="s4b" data-ph="例：入金が確認できないとき／新しい現場が始まるとき"></div>
+      </div>
+      <div>
+        <img class="pic deco" src="img/backcalc.png" alt="締め日の旗から数えて戻る、訪問日の決め方のイラスト">
+        <div class="card y" style="margin-top:14px">
+          <h3>日の決め方の目安</h3>
+          <ul class="tick">
+            <li>確認と直しの日を、<b>1〜2営業日</b>残す</li>
+            <li>同じ日に、ほかの毎月業務もまとめられるか見る</li>
+            <li>回収日が不定期なものは、<b>締めから逆算して固定</b>する</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP5 -->
+<section class="step" id="s5">
+  <div class="wrap">
+    <div class="sh"><span class="badge">5</span><h2>毎回の訪問は「2つの枠」で進めます<span class="tag mtg">ミーティングで</span></h2></div>
+    <p class="lead">締めの対応を先に済ませて、余った時間を「楽にするための改善」に使います。</p>
+    <div class="two">
+      <img class="pic deco" src="img/twolane.png" alt="締めの対応の机と、改善の時間（電球と歯車）の2つに分かれた訪問のイラスト">
+      <div>
+        <div class="bar"><div class="a">締めの対応</div><div class="b">改善の時間</div><div class="c">宿題</div></div>
+        <p class="hint" style="margin-top:0">1回の目安は2.5時間（最大3時間）。配分は、毎回の状況で変わります。</p>
+        <div class="card n">
+          <h3>締めの対応</h3>
+          <p style="margin:0">期限のある毎月の業務を、一緒に確認して終わらせる時間です。</p>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <h3>改善の時間</h3>
+          <p style="margin:0">詰まっているところを1つ選び、仕組みやひな形を作って置いていきます。まず今のソフトの機能で解決できないかを確認します。</p>
+        </div>
+        <div class="card y" style="margin-top:12px">
+          <h3>次回までの宿題</h3>
+          <p style="margin:0">毎回、<b>「次回までに何をするか」を1つだけ</b>決めて終わります。</p>
+        </div>
+      </div>
+    </div>
+    <div class="two top" style="margin-top:18px">
+      <div>
+        <label class="f">今回の改善の時間で扱うこと（候補）</label>
+        <div class="ed" contenteditable="true" data-k="s5a" data-ph="例：打刻漏れの一覧づくり／請求書のひな形"></div>
+      </div>
+      <div>
+        <label class="f">次回までの宿題（1つだけ）</label>
+        <div class="ed" contenteditable="true" data-k="s5b" data-ph="例：未回収の領収書を、月末までに箱へ入れておく"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- まとめ -->
+<section class="step" id="s6">
+  <div class="wrap">
+    <div class="sh"><span class="badge n">✓</span><h2>決めたこと<span class="tag mtg">ミーティングで</span></h2></div>
+    <p class="lead">ミーティングの最後に、ここを埋めて確認します。印刷やPDFにして、お手元に保管してください。</p>
+    <div class="two">
+      <div class="sum">
+        <div class="card"><h3>最初の定番</h3><div class="ed" contenteditable="true" data-k="s6a" data-ph="入口にする業務"></div></div>
+        <div class="card"><h3>締め日</h3><div class="ed" contenteditable="true" data-k="s6b" data-ph="毎月◯日"></div></div>
+        <div class="card"><h3>訪問日</h3><div class="ed" contenteditable="true" data-k="s6c" data-ph="毎月◯日／次回は◯月◯日"></div></div>
+        <div class="card"><h3>呼ぶ合図</h3><div class="ed" contenteditable="true" data-k="s6d" data-ph="何が起きたら連絡するか"></div></div>
+        <div class="card"><h3>お客様側の担当</h3><div class="ed" contenteditable="true" data-k="s6e" data-ph="資料を準備する人・最終確認する人"></div></div>
+        <div class="card"><h3>次回までの宿題</h3><div class="ed" contenteditable="true" data-k="s6f" data-ph="1つだけ"></div></div>
+      </div>
+      <img class="pic deco" src="img/next.png" alt="次の訪問日を確認して握手をする2人のイラスト">
+    </div>
+    <div class="card n" style="margin-top:18px">
+      <h3>あらかじめ決めておくとよいこと</h3>
+      <ul class="tick">
+        <li>確認と最終判断は、どちらが行うか（特に、給与・請求・申告など、間違えると影響が大きいもの）</li>
+        <li>預かる資料や、見せていただく画面の範囲（個人情報は、必要な範囲だけにします）</li>
+        <li>予定外の連絡は、どの方法・どの時間帯が良いか</li>
+      </ul>
+      <label class="f">メモ</label>
+      <div class="ed" contenteditable="true" data-k="s6m" data-ph="自由にメモ"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>人事広報　千葉 雄大</b>　｜　info@yuudai.site　｜　yuudai.site<br>
+    書き込みは、お使いの端末のブラウザの中にだけ保存されます（自動では送信されません）。別の端末では表示されないため、印刷またはPDF保存で控えをお取りください。共有の端末では、終わったら「書き込みを消す」を押してください。
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='mtg-teiki-v2';
+  var GROUPS=[
+    {id:'hr',n:'人事・採用',i:['求人票の作成・改善','求人の提出・更新のお手伝い','他社の求人情報調べ','応募者情報の整理','面接資料の作成','採用の進み具合の管理','高校訪問の準備']},
+    {id:'lb',n:'人事・労務まわり',s:'整理まで。最終判断はお客様',i:['勤怠データのチェック','有給休暇の取得状況の整理','従業員名簿の整理','資格・更新期限の管理','入社案内資料の作成','従業員アンケート']},
+    {id:'rc',n:'採用の広報',i:['採用ページの更新','会社紹介資料の作成','仕事内容の紹介記事','採用パンフレットの作成','社長・社員インタビュー','職場の写真・動画撮影']},
+    {id:'pr',n:'会社の広報',i:['ホームページの更新','ブログ・お知らせの掲載','施工実績の掲載','SNS投稿の作成','LINE公式の運用補助','Googleビジネスプロフィールの更新','写真・動画の整理','チラシ・ポスターの作成']},
+    {id:'in',n:'社内の広報',i:['社内報の作成','社内向けお知らせ','朝礼資料の作成','安全教育資料の作成','会議資料・議事録の作成','業務マニュアルの作成']},
+    {id:'ad',n:'総務・事務',i:['請求書・領収書の整理','紙書類のデータ化','Excelデータの整理','日報の整理・集計','会計ソフトへの入力補助','共有フォルダの整理','書類のひな型作成','営業資料の作成']},
+    {id:'cl',n:'毎月の締めがある仕事',s:'毎月ある仕事の例',only2:true,i:['給与・勤怠の締め','請求書の発行と入金の確認','支払いの準備と確認','月次の資料回収と記帳','期限のある届出・申告の確認','顧問先・現場への報告書の提出']},
+    {id:'ef',n:'毎日の手間を減らす',only1:true,i:['転記作業を減らしたい','集計作業を減らしたい','書類づくりを楽にしたい','今使っているソフトを使いこなしたい','AIを使ってみたい','パソコン操作を教えてほしい']}
+  ];
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function render(el,pre,skip){
+    var h='';
+    GROUPS.forEach(function(g){
+      if(g[skip])return;
+      h+='<div class="grp"><h4>'+esc(g.n)+(g.s?'<small>'+esc(g.s)+'</small>':'')+'</h4>';
+      g.i.forEach(function(t,k){
+        h+='<label><input type="checkbox" data-k="'+pre+'_'+g.id+k+'" data-t="'+esc(t)+'">'+esc(t)+'</label>';
+      });
+      h+='</div>';
+    });
+    el.innerHTML=h;
+  }
+  render(document.getElementById('chk1'),'a','only2');
+  render(document.getElementById('chk2'),'b','only1');
+
+  var els=function(){return [].slice.call(document.querySelectorAll('[data-k]'));};
+  var store={};
+  try{store=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){store={};}
+
+  function save(){
+    var o={};
+    els().forEach(function(e){
+      var k=e.getAttribute('data-k');
+      if(e.type==='checkbox')o[k]=e.checked;
+      else if(e.tagName==='TBODY')o[k]=e.innerHTML;
+      else o[k]=e.innerHTML;
+    });
+    try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
+  }
+  els().forEach(function(e){
+    var k=e.getAttribute('data-k');
+    if(!(k in store))return;
+    if(e.type==='checkbox')e.checked=!!store[k];
+    else e.innerHTML=store[k];
+  });
+  document.addEventListener('input',save);
+  document.addEventListener('change',save);
+
+  /* 行追加 */
+  function blankRow(){
+    var tr=document.createElement('tr');
+    for(var i=0;i<8;i++){var td=document.createElement('td');td.contentEditable='true';tr.appendChild(td);}
+    return tr;
+  }
+  document.getElementById('chk2').addEventListener('change',function(ev){
+    var c=ev.target;if(c.type!=='checkbox')return;
+    var main=document.getElementById('main'),id=c.getAttribute('data-k');
+    if(c.checked){
+      var exist=[].filter.call(main.rows,function(r){return r.getAttribute('data-src')===id;})[0];
+      if(exist)return;
+      var tr=[].filter.call(main.rows,function(r){return !r.textContent.trim()&&!r.getAttribute('data-src');})[0]||main.appendChild(blankRow());
+      tr.setAttribute('data-src',id);tr.cells[0].textContent=c.getAttribute('data-t');
+    }else{
+      var r=[].filter.call(main.rows,function(r){return r.getAttribute('data-src')===id;})[0];
+      if(!r)return;
+      var rest=[].slice.call(r.cells,1).some(function(td){return td.textContent.trim();});
+      if(!rest){main.removeChild(r);while(main.rows.length<4)main.appendChild(blankRow());}
+      else r.removeAttribute('data-src');
+    }
+    save();
+  });
+  document.getElementById('addRow').onclick=function(){document.getElementById('main').appendChild(blankRow());save();};
+
+  /* 例を表へ */
+  document.getElementById('addEx').onclick=function(){
+    var law=document.getElementById('p-law').classList.contains('on');
+    var rows=document.querySelectorAll(law?'#ex-law tr':'#ex-con tr');
+    var main=document.getElementById('main');
+    /* 空行を先に使う */
+    var empties=[].filter.call(main.rows,function(r){return !r.textContent.trim();});
+    [].forEach.call(rows,function(r,i){
+      var tr=empties[i]||main.appendChild(blankRow());
+      for(var c=0;c<4;c++)tr.cells[c].textContent=r.cells[c].textContent;
+    });
+    save();
+    document.getElementById('main').scrollIntoView({behavior:'smooth',block:'center'});
+  };
+
+  /* 例のタブ */
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){
+    b.onclick=function(){
+      [].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.remove('on');});
+      [].forEach.call(document.querySelectorAll('.pane'),function(x){x.classList.remove('on');});
+      b.classList.add('on');document.getElementById(b.getAttribute('data-pane')).classList.add('on');
+    };
+  });
+
+  /* 訪問日の逆算（土日のみ除く） */
+  var due=document.getElementById('due'),back=document.getElementById('back'),vis=document.getElementById('vis');
+  var W=['日','月','火','水','木','金','土'];
+  function calc(){
+    if(!due.value){vis.innerHTML='<span>日付を入れると表示されます</span>';return;}
+    var n=parseInt(back.value,10);if(isNaN(n)||n<0)n=0;
+    var p=due.value.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);
+    while(n>0){d.setDate(d.getDate()-1);var w=d.getDay();if(w!==0&&w!==6)n--;}
+    vis.innerHTML='<span>'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+W[d.getDay()]+'）<small>訪問日の目安</small></span>';
+  }
+  due.addEventListener('input',calc);back.addEventListener('input',calc);
+
+  window.addEventListener('beforeprint',function(){
+    [].forEach.call(document.querySelectorAll('.chk'),function(c){if(!c.querySelector('input:checked'))c.classList.add('showall');});
+  });
+  window.addEventListener('afterprint',function(){
+    [].forEach.call(document.querySelectorAll('.chk'),function(c){c.classList.remove('showall');});
+  });
+  document.getElementById('print').onclick=function(){window.print();};
+  document.getElementById('reset').onclick=function(){
+    if(confirm('書き込みをすべて消します。よろしいですか。')){localStorage.removeItem(KEY);location.reload();}
+  };
+})();
+</script>
+</body>
+</html>
